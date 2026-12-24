@@ -1,0 +1,27 @@
+id = "freehand-support"
+name = "Freehand Support"
+version = "0.1.0"
+min_herdr_version = "0.9.2"
+description = "Report Freehand session state, resume command, and blocked status to Herdr."
+platforms = ["linux", "macos"]
+
+[[actions]]
+id = "install"
+title = "Freehand: install Herdr hooks"
+description = "Install the Freehand on_session_start hook that reports pane state to Herdr."
+contexts = ["global"]
+command = ["python3", "freehand_herdr.py", "install"]
+
+[[actions]]
+id = "uninstall"
+title = "Freehand: remove Herdr hooks"
+description = "Remove the Freehand Herdr hook and stop running state watchers."
+contexts = ["global"]
+command = ["python3", "freehand_herdr.py", "uninstall"]
+
+[[actions]]
+id = "status"
+title = "Freehand: Herdr integration status"
+description = "Show whether the Freehand Herdr hook is installed and list running watchers."
+contexts = ["global"]
+command = ["python3", "freehand_herdr.py", "status"]
